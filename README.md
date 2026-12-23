@@ -25,13 +25,15 @@ npx github:xxrenzhe/url-to-design-md --file ./src/styles.css --brand "Northwind"
 
 | File | Purpose |
 |---|---|
-| `SKILL.md` | Ready-to-drop `.claude/skills/` or `.cursor/rules/` instruction file with your brand & contrast checks |
-| `DESIGN.md` | Structured design system summary (surfaces, ink hierarchy, typography, radii, shadows, and explicit `notFound` list) |
-| `theme.css` | Tailwind v4 `@theme` block or `:root` CSS custom properties |
-| `tokens.json` | Machine-readable token map with computed WCAG AA/AAA contrast ratios |
+| `SKILL.md` | Ready-to-drop `.claude/skills/` or `.cursor/rules/` instruction file with your brand, landmarks & contrast checks |
+| `DESIGN.md` | Structured design system summary (surfaces, ink hierarchy, typography, radii, shadows, clean-room structural landmarks, and explicit `notFound` list) |
+| `theme.css` | `:root` CSS custom properties with derived semantic states + `[hidden]` guard + Tailwind CSS v4 `@theme` bridge |
+| `tokens.json` | Machine-readable token map with derived states and computed WCAG AA/AAA contrast ratios |
+| `starter-components.tsx` | Clean-room React + TypeScript + Tailwind v4 starter primitives (`Button`, `SurfaceCard`, `Navbar`) wired to extracted tokens |
 
 ## Clean-Room Guarantees
 
+- Supports CSS variables, stylesheets, **and Tailwind utility class fallbacks** (`bg-slate-950`, `bg-[#...]`, `rounded-xl`, `max-w-6xl`).
 - Copies **zero** text, headlines, logos, illustrations, or photos from the source page.
 - Any value not present on the source page is explicitly listed under `notFound` rather than fabricated.
 - Blocks private/local/internal IPs (strict SSRF protection).
@@ -39,8 +41,8 @@ npx github:xxrenzhe/url-to-design-md --file ./src/styles.css --brand "Northwind"
 ## Companion Resources
 
 - **Web UI (with DevTools SPA Snapshot mode for JS-rendered & localhost pages):** [kitfold.dev/extract](https://kitfold.dev/extract)
-- **6 MIT Claude Code / Cursor Design Skills:** [xxrenzhe/claude-design-skills](https://github.com/xxrenzhe/claude-design-skills) (`npx skills add xxrenzhe/claude-design-skills`)
-- **20 Full Multi-Page Clean-Room Kits (Runnable Code + Specs + MCP):** [kitfold.dev/templates](https://kitfold.dev/templates) ($29 once per kit, or $99 once for the full library)
+- **8 MIT Claude Code / Cursor Design Skills:** [xxrenzhe/claude-design-skills](https://github.com/xxrenzhe/claude-design-skills) (`npx skills add xxrenzhe/claude-design-skills`)
+- **20 Full Multi-Page Clean-Room Kits (3 Complete Kits Free with Sign-In · Runnable HTML + React/TS/Tailwind v4 + Specs + MCP):** [kitfold.dev/templates](https://kitfold.dev/templates) ($29 once per kit, or $99 once for the full library)
 
 ## License
 

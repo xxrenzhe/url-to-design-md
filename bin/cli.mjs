@@ -63,10 +63,8 @@ async function run() {
   }
 
   let themeCss = data.themeCss;
-  if (format === 'tailwind' && data.tokens?.colors) {
-    const c = data.tokens.colors;
-    const t = data.tokens.typography || {};
-    themeCss = `@import "tailwindcss";\n\n@theme {\n  --color-bg: ${c.bg};\n  --color-surface: ${c.surface};\n  --color-ink: ${c.ink};\n  --color-muted: ${c.muted};\n  --color-accent: ${c.accent};\n  --color-on-accent: ${c.onAccent};\n  --color-border: ${c.border};\n  --font-display: ${t.display || 'system-ui, sans-serif'};\n  --font-sans: ${t.body || 'system-ui, sans-serif'};\n  --font-mono: ${t.mono || 'ui-monospace, monospace'};\n}\n`;
+  if (format === 'tailwind' && typeof themeCss === 'string' && !themeCss.includes('@import "tailwindcss"')) {
+    themeCss = `@import "tailwindcss";\n\n${themeCss}`;
   }
 
   mkdirSync(outDir, { recursive: true });
@@ -74,10 +72,18 @@ async function run() {
   writeFileSync(path.join(outDir, 'DESIGN.md'), data.designMd);
   writeFileSync(path.join(outDir, 'theme.css'), themeCss);
   writeFileSync(path.join(outDir, 'tokens.json'), data.tokensJson);
+  const written = ['SKILL.md', 'DESIGN.md', 'theme.css', 'tokens.json'];
+  if (data.starterComponentsTsx) {
+    writeFileSync(path.join(outDir, 'starter-components.tsx'), data.starterComponentsTsx);
+    written.push('starter-components.tsx');
+  }
 
   console.log(`Extracted clean-room tokens from ${data.sourceHost} (${data.tokens.mode} mode)`);
   console.log(`  bg: ${data.tokens.colors.bg}  surface: ${data.tokens.colors.surface}  accent: ${data.tokens.colors.accent}`);
-  console.log(`  Written to ${path.resolve(outDir)}/: SKILL.md, DESIGN.md, theme.css, tokens.json`);
+  if (data.tokens.layout?.sections?.length) {
+    console.log(`  landmarks: ${data.tokens.layout.sections.join(' · ')}`);
+  }
+  console.log(`  Written to ${path.resolve(outDir)}/: ${written.join(', ')}`);
   if (data.tokens.notFound?.length) {
     console.log(`  Not found on source page (neutral defaults used): ${data.tokens.notFound.join(', ')}`);
   }
