@@ -1,0 +1,28 @@
+{
+  "name": "url-to-design-md",
+  "version": "1.0.0",
+  "description": "Clean-room CLI to extract colors, fonts, spacing, radii & WCAG contrast from any public URL into DESIGN.md, SKILL.md, Tailwind v4 @theme & tokens.json",
+  "type": "module",
+  "bin": {
+    "url-to-design-md": "./bin/cli.mjs"
+  },
+  "keywords": [
+    "design-md",
+    "skill-md",
+    "claude-code",
+    "cursor",
+    "tailwind-v4",
+    "design-tokens",
+    "design-system",
+    "ai-coding"
+  ],
+  "license": "MIT",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/xxrenzhe/url-to-design-md.git"
+  },
+  "homepage": "https://kitfold.dev/extract",
+  "engines": {
+    "node": ">=20.0.0"
+  }
+}
