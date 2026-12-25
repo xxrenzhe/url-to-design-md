@@ -1,6 +1,6 @@
 {
   "name": "url-to-design-md",
-  "version": "1.1.1",
+  "version": "1.1.2",
   "description": "Read the colors, fonts, sizes, corners and spacing of a public web page into DESIGN.md, SKILL.md, theme.css (Tailwind v4 or shadcn) and tokens.json",
   "type": "module",
   "bin": {

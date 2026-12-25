@@ -47,8 +47,13 @@ function options(argv) {
   }
   const { values, positionals } = parsed;
   if (values.help || values.version || !argv.length) return values;
+  values.format = values.format.toLowerCase();
   if (!FORMATS.includes(values.format)) throw new Stop(`Unknown format "${values.format}". Use css, tailwind or shadcn.`);
-  if (values.accent !== undefined && !/^#[0-9a-f]{6}$/i.test(values.accent)) throw new Stop(`"${values.accent}" is not a color like #2563eb. Put it in quotes: a shell can read # as a comment.`);
+  if (values.accent !== undefined) {
+    const hex = values.accent.trim().replace(/^#?([0-9a-f])([0-9a-f])([0-9a-f])$/i, '#$1$1$2$2$3$3').replace(/^#?([0-9a-f]{6})$/i, '#$1');
+    if (!/^#[0-9a-f]{6}$/i.test(hex)) throw new Stop(`"${values.accent}" is not a color like #2563eb. Put it in quotes: a shell can read # as a comment.`);
+    values.accent = hex;
+  }
   if (values.file !== undefined && positionals.length) throw new Stop('Give either an address or --file, not both.');
   if (positionals.length > 1) throw new Stop(`One address at a time. Got: ${positionals.join(', ')}`);
   if (values.file === undefined && !positionals.length) throw new Stop('Which page? Give its address, or a local file with --file. Run with --help for examples.');
@@ -59,6 +64,7 @@ function request({ url, file, brand = 'Your Brand', accent }) {
   const common = { brand, ...(accent ? { accent } : {}) };
   if (file === undefined) return { mode: 'url', url, ...common };
   let raw;
+  if (!file) throw new Stop('Which file? Give its path after --file.');
   try { raw = readFileSync(file, 'utf8'); } catch { throw new Stop(`Cannot read ${file}.`); }
   if (raw.length > MAX_FILE) throw new Stop(`${file} is larger than ${MAX_FILE / 1000} KB. Use a smaller file, or only the main stylesheet.`);
   return { mode: 'source', ...common, [/\.css$/i.test(file) ? 'css' : 'html']: raw, sourceHost: path.basename(file) };
@@ -112,9 +118,13 @@ function save(dir, list, force) {
   const mine = existsSync(path.join(dir, NOTE)) ? readFileSync(path.join(dir, NOTE), 'utf8').split('\n') : [];
   const theirs = list.map(([name]) => name).filter((name) => existsSync(path.join(dir, name)) && !mine.includes(name));
   if (theirs.length && !force) throw new Stop(`${dir} already has ${theirs.join(', ')}. Choose another folder with --out, or replace with --force.`);
-  mkdirSync(dir, { recursive: true });
-  for (const [name, text] of list) writeFileSync(path.join(dir, name), text);
-  writeFileSync(path.join(dir, NOTE), `${list.map(([name]) => name).join('\n')}\n`);
+  try {
+    mkdirSync(dir, { recursive: true });
+    for (const [name, text] of list) writeFileSync(path.join(dir, name), text);
+    writeFileSync(path.join(dir, NOTE), `${list.map(([name]) => name).join('\n')}\n`);
+  } catch (e) {
+    throw new Stop(`Cannot write to ${dir}: ${{ EEXIST: 'it is a file, not a folder', ENOTDIR: 'a part of the path is a file', EACCES: 'no permission', EROFS: 'the disk is read-only', ENOSPC: 'the disk is full' }[e.code] ?? e.message}. Choose another folder with --out.`);
+  }
 }
 
 function report(data, dir, list) {

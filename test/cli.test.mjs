@@ -53,6 +53,18 @@ test('a wrong option stops with a reason, and nothing is sent', async () => {
   assert.equal(asked.length, 0);
 });
 
+test('a color without # or with three digits, and a format in capitals, are understood; an output that cannot be written is explained', async () => {
+  for (const [given, sent] of [['2563eb', '#2563eb'], ['#abc', '#aabbcc']]) { asked = []; await cli(['example.com', '--accent', given, '--format', 'CSS']); assert.equal(asked[0].accent, sent); }
+  const cwd = dir();
+  writeFileSync(path.join(cwd, 'taken'), 'x');
+  for (const out of ['taken', 'taken/inside']) {
+    const r = await cli(['example.com', '--out', out], cwd);
+    assert.equal(r.code, 1);
+    assert.match(r.err, /Cannot write to taken.*Choose another folder/);
+    assert.doesNotMatch(r.err, /\n\s+at /);
+  }
+});
+
 test('a local file is sent, and the tool says so', async () => {
   const cwd = dir();
   writeFileSync(path.join(cwd, 'site.css'), 'body{color:#111}');
