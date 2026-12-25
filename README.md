@@ -8,12 +8,12 @@ Zero-dependency CLI that reads the abstract design tokens of any public website 
 
 ```bash
 git clone https://github.com/xxrenzhe/url-to-design-md.git
-node url-to-design-md/bin/cli.mjs https://demo-ribbon-press.kitfold.dev --brand "Northwind" --accent "#2563eb"
+node url-to-design-md/bin/cli.mjs https://example.com --brand "Northwind" --accent "#2563eb"
 ```
 
 Or run directly from GitHub via `npx`:
 ```bash
-npx github:xxrenzhe/url-to-design-md https://demo-ribbon-press.kitfold.dev --brand "Northwind" --format tailwind --out ./design
+npx github:xxrenzhe/url-to-design-md https://example.com --brand "Northwind" --format tailwind --out ./design
 ```
 
 ### Local CSS / HTML file (offline input)
