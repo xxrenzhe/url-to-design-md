@@ -38,6 +38,25 @@ const outDir = flag('--out', './design-tokens');
 const localFile = flag('--file', '');
 const targetUrl = args.find((a) => !a.startsWith('-') && /^https?:\/\//i.test(a) || (!a.startsWith('-') && a.includes('.') && !localFile));
 
+if (!['css', 'tailwind', 'shadcn'].includes(format)) {
+  console.error(`Unknown format "${format}". Use css, tailwind or shadcn.`);
+  process.exit(1);
+}
+
+/** The variables that shadcn/ui components read, from the colors and the first corner radius. */
+function shadcnCss({ tokens, sourceHost }) {
+  const { colors: c, layout, notFound = [], mode } = tokens;
+  const values = {
+    background: c.bg, foreground: c.ink, card: c.surface, 'card-foreground': c.ink, popover: c.surface, 'popover-foreground': c.ink,
+    primary: c.accent, 'primary-foreground': c.onAccent, secondary: c.surface, 'secondary-foreground': c.ink,
+    muted: c.surface, 'muted-foreground': c.muted, accent: c.accent, 'accent-foreground': c.onAccent,
+    border: c.border, input: c.border, ring: c.accent, radius: layout?.radii?.[0] ?? '0px',
+  };
+  const gaps = notFound.length ? `\n   Not found on the page, so these hold starting values: ${notFound.join(', ')}.` : '';
+  return `/* shadcn/ui variables, read from ${sourceHost} with kitfold.dev/extract.${gaps} */\n${mode === 'dark' ? '.dark, :root' : ':root'} {\n`
+    + Object.entries(values).map(([name, value]) => `  --${name}: ${value};\n`).join('') + '}\n';
+}
+
 async function run() {
   let payload;
   if (localFile) {
@@ -63,6 +82,7 @@ async function run() {
   }
 
   let themeCss = data.themeCss;
+  if (format === 'shadcn') themeCss = shadcnCss(data);
   if (format === 'tailwind' && typeof themeCss === 'string' && !themeCss.includes('@import "tailwindcss"')) {
     themeCss = `@import "tailwindcss";\n\n${themeCss}`;
   }
