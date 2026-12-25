@@ -21,6 +21,16 @@ npx github:xxrenzhe/url-to-design-md https://demo-ribbon-press.kitfold.dev --bra
 npx github:xxrenzhe/url-to-design-md --file ./src/styles.css --brand "Northwind" --out ./design
 ```
 
+### From your coding agent (MCP, no key)
+
+The same extractor is a tool of the Kitfold MCP server. It needs no key and no account:
+
+```bash
+claude mcp add --transport http kitfold https://mcp.kitfold.dev/mcp
+```
+
+Then ask: "Use extract_design on https://example.com and save the answer as DESIGN.md." The tool returns `DESIGN.md`, or the files you name. Setup for other clients: [kitfold.dev/docs/mcp](https://kitfold.dev/docs/mcp).
+
 ## What It Generates
 
 | File | Purpose |
@@ -42,7 +52,7 @@ npx github:xxrenzhe/url-to-design-md --file ./src/styles.css --brand "Northwind"
 
 - **Web UI (with DevTools SPA Snapshot mode for JS-rendered & localhost pages):** [kitfold.dev/extract](https://kitfold.dev/extract)
 - **8 MIT Claude Code / Cursor Design Skills:** [xxrenzhe/claude-design-skills](https://github.com/xxrenzhe/claude-design-skills) (`npx skills add xxrenzhe/claude-design-skills`)
-- **20 Full Multi-Page Clean-Room Kits (3 Complete Kits Free with Sign-In · Runnable HTML + React/TS/Tailwind v4 + Specs + MCP):** [kitfold.dev/templates](https://kitfold.dev/templates) ($29 once per kit, or $99 once for the full library)
+- **18 Full Multi-Page Clean-Room Kits (3 Complete Kits Free with Sign-In · Runnable HTML + React/TS/Tailwind v4 + Specs + MCP):** [kitfold.dev/templates](https://kitfold.dev/templates) ($29 once per kit, or $99 once for the full library)
 
 ## License
 
