@@ -7,7 +7,7 @@ import path from 'node:path';
 import { parseArgs } from 'node:util';
 
 const API = process.env.KITFOLD_EXTRACT_API || 'https://kitfold.dev/api/extract';
-const RUN = 'npx github:xxrenzhe/url-to-design-md';
+const RUN = 'npx url-to-design-md';
 const FORMATS = ['css', 'tailwind', 'shadcn'];
 const MAX_FILE = 600_000;
 const HELP = `url-to-design-md: colors, fonts, sizes, corners and spacing of a web page as files for a coding agent

@@ -116,9 +116,9 @@ test('the help names a command that exists, and says where the reading happens',
   for (const args of [[], ['--help'], ['-h']]) {
     const { out, code } = await cli(args);
     assert.equal(code, 0);
-    assert.doesNotMatch(out, /npx url-to-design-md/);
+    assert.match(out, /npx url-to-design-md https/);
     assert.match(out, /sent to kitfold\.dev/);
   }
   assert.match((await cli(['--version'])).out, /^\d+\.\d+\.\d+\n$/);
-  assert.doesNotMatch(readFileSync(new URL('../README.md', import.meta.url), 'utf8'), /offline|npx url-to-design-md/i);
+  assert.doesNotMatch(readFileSync(new URL('../README.md', import.meta.url), 'utf8'), /offline/i);
 });

@@ -3,7 +3,7 @@
 Reads the colors, fonts, text sizes, corners and spacing of a public web page, or of your own HTML or CSS file, and writes them as files for a coding agent: `DESIGN.md`, `SKILL.md`, `theme.css`, `tokens.json` and three starter components.
 
 ```bash
-npx github:xxrenzhe/url-to-design-md https://example.com --brand "Northwind" --out ./design
+npx url-to-design-md https://example.com --brand "Northwind" --out ./design
 ```
 
 Put your page in place of `https://example.com`. Then tell your agent, for example in `CLAUDE.md`:

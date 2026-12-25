@@ -1,6 +1,6 @@
 {
   "name": "url-to-design-md",
-  "version": "1.1.0",
+  "version": "1.1.1",
   "description": "Read the colors, fonts, sizes, corners and spacing of a public web page into DESIGN.md, SKILL.md, theme.css (Tailwind v4 or shadcn) and tokens.json",
   "type": "module",
   "bin": {
@@ -32,5 +32,7 @@
     "bin",
     "README.md",
     "LICENSE"
-  ]
+  ],
+  "author": "Kitfold (https://kitfold.dev)",
+  "bugs": "https://github.com/xxrenzhe/url-to-design-md/issues"
 }
